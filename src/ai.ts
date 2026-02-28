@@ -3,4 +3,4 @@
 //   export { ai } from "@kitn/plugin";
 import { Elysia } from "elysia";
 
-export const ai = { router: new Elysia({ prefix: "/api" }) };
+export const ai = { router: new Elysia() };

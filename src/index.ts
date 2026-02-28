@@ -55,10 +55,14 @@ const app = new Elysia()
   .use(createCheckRoutes(env))
 
   // kitn AI routes (stub until `kitn init` is run)
-  .use(ai.router)
+  .use(new Elysia({ prefix: "/api" }).use(ai.router))
 
   // Error handler
-  .onError(({ error, set }) => {
+  .onError(({ error, code, set }) => {
+    if (code === "NOT_FOUND") {
+      set.status = 404;
+      return { error: "Not Found" };
+    }
     if (!(error instanceof Error)) return;
     console.error("API Error:", error);
     set.status = 500;
